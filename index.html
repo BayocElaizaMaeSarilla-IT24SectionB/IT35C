@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cross-platform To-Do List Application">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="TaskMaster">
+    <title>TaskMaster - To-Do List</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">📝 TaskMaster</h1>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#stats" class="nav-link">Statistics</a></li>
+            </ul>
+        </div>
+    </nav>
+
+ 
+    <main class="container">
+       
+        <section id="home" class="section active">
+            <div class="app-header">
+                <h2>My Tasks</h2>
+                <p class="subtitle">Stay organized and productive</p>
+            </div>
+
+            
+            <div class="task-input-container">
+                <input 
+                    type="text" 
+                    id="taskInput" 
+                    class="task-input" 
+                    placeholder="What needs to be done?"
+                    maxlength="100"
+                >
+                <button id="addTaskBtn" class="btn btn-primary">
+                    <span class="btn-icon">+</span> Add Task
+                </button>
+            </div>
+
+            
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+            
+            <div class="task-list-container">
+                <ul id="taskList" class="task-list"></ul>
+                <div id="emptyState" class="empty-state">
+                    <p>🎯 No tasks yet. Add one to get started!</p>
+                </div>
+            </div>
+
+            
+            <div class="actions">
+                <button id="clearCompletedBtn" class="btn btn-secondary">Clear Completed</button>
+            </div>
+        </section>
+
+  
+        <section id="about" class="section">
+            <div class="about-content">
+                <h2>About TaskMaster</h2>
+                <p>TaskMaster is a simple, elegant to-do list application built with HTML, CSS, and JavaScript.</p>
+                
+                <h3>Features</h3>
+                <ul class="feature-list">
+                    <li>✅ Add, complete, and delete tasks</li>
+                    <li>📱 Fully responsive design for mobile and desktop</li>
+                    <li>💾 Automatic data persistence using localStorage</li>
+                    <li>🔍 Filter tasks by status (All, Active, Completed)</li>
+                    <li>📊 View task statistics</li>
+                    <li>🎨 Clean and modern user interface</li>
+                </ul>
+
+                <h3>Technologies Used</h3>
+                <div class="tech-stack">
+                    <span class="tech-badge">HTML5</span>
+                    <span class="tech-badge">CSS3</span>
+                    <span class="tech-badge">JavaScript ES6</span>
+                </div>
+            </div>
+        </section>
+
+      
+        <section id="stats" class="section">
+            <div class="stats-content">
+                <h2>Task Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalTasks">0</div>
+                        <div class="stat-label">Total Tasks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="activeTasks">0</div>
+                        <div class="stat-label">Active Tasks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="completedTasks">0</div>
+                        <div class="stat-label">Completed Tasks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="completionRate">0%</div>
+                        <div class="stat-label">Completion Rate</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+    <footer class="footer">
+        <p>&copy; 2026 TaskMaster. </p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
